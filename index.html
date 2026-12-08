@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פורטל סל הבריאות</title>
+<meta name="claude:search" content="פורטל עברי פרטי על החלטות הוועדה הציבורית להרחבת סל שירותי הבריאות משנת 2008 ועד היום. מציג תמונת מצב של הסל הנוכחי, טבלת תהליכים לפי שנים, מפת חום של תרופות לאורך השנים וחיפוש מה אושר ומתי, עם צפייה במסמכי המקור. נראה כמו לוח מידע רגוע בגווני כחול־פטרול.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Assistant:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE calm, factual: a ministry archive read as answers, not files
+   IDEA the committee's own year cycle: call, deliberations, government decision
+   PICTURE the status card with its stage bar; the tech x year heat-map
+   COLOUR petrol ground bar, white paper, amber for "now", green for approved
+   TYPE Rubik for headings and numbers, Assistant for Hebrew text; LAYOUT four tabs, one question each */
+:root{color-scheme:light dark;
+  --paper:light-dark(#f2f6f7,#0e1e24);--surface:light-dark(#fff,#16303a);--surface-2:light-dark(#e8eff1,#1c3944);
+  --ink:light-dark(#122b33,#e3edf0);--ink-soft:light-dark(#4a626b,#a7bcc3);--ink-faint:light-dark(#6f858d,#7f969d);
+  --line:light-dark(#d3dfe2,#2a4a55);--petrol:light-dark(#14586b,#6fb8c9);--bar:light-dark(#0e3e4c,#0b2c37);
+  --teal:light-dark(#177e89,#4fb3bf);--teal-soft:light-dark(#d9ecee,#17414b);
+  --amber:light-dark(#a36d12,#d9a441);--amber-soft:light-dark(#f3e7cf,#3d321f);
+  --green:light-dark(#2e7d4f,#6cc492);--green-soft:light-dark(#dcefe3,#1c3d2c);
+  --red:light-dark(#a44a3c,#e08a78);--red-soft:light-dark(#f4e0dd,#45241f);
+  --shadow:0 1px 2px rgb(14 62 76/.07),0 6px 24px rgb(14 62 76/.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 "Assistant","Segoe UI",Arial,sans-serif;direction:rtl;overflow-x:clip}
+h1,h2,h3,.logo,.stat b,.tab{font-family:"Rubik","Assistant",sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:4px;padding:0 max(3vw,16px);background:var(--bar);flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.logo{font-weight:700;font-size:17px;color:#e9f2f4;padding:14px 0;margin-inline-end:18px;white-space:nowrap}
+.tab{color:rgb(233 242 244/.78);font-size:15px;font-weight:600;padding:14px 12px 11px;border-bottom:3px solid transparent;text-decoration:none!important}
+.tab:hover{color:#fff}.tab.on{color:#fff;border-bottom-color:#d9a441}
+.wrap{max-width:1120px;margin:0 auto;padding:26px max(3vw,16px) 70px}
+.crumb{font-size:14px;margin-bottom:14px;color:var(--ink-faint)}.crumb a{font-weight:600}.crumb span{margin:0 6px}
+h1.pt{margin:0 0 4px;font-size:clamp(24px,4vw,32px);font-weight:800;color:var(--petrol);line-height:1.15;text-wrap:balance}
+.ps{margin:0 0 20px;color:var(--ink-soft);font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.chip.live,.chip.protocol{background:var(--amber-soft);color:var(--amber)}
+.chip.a,.chip.done,.chip.press,.chip.circular{background:var(--green-soft);color:var(--green)}
+.chip.decision{background:var(--teal-soft);color:var(--teal)}
+.chip.x{background:var(--red-soft);color:var(--red)}
+.chip.plain,.chip.r,.chip.d{background:var(--surface-2);color:var(--ink-soft)}
+.rank{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:0 7px;direction:ltr;display:inline-block}
+.muted{color:var(--ink-faint);font-size:14px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+mark{background:var(--amber-soft);color:var(--amber);border-radius:3px;padding:0 2px;font-weight:700}
+.spin{text-align:center;color:var(--ink-faint);padding:48px 0}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.hd h2{margin:0;font-size:18px;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stats{display:flex;gap:26px;flex-wrap:wrap}
+.stat b{display:block;font-size:clamp(24px,4vw,30px);color:var(--petrol);font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:14px;color:var(--ink-soft)}
+.prog{display:flex;gap:5px;margin-top:16px}
+.prog span{flex:1;text-align:center;font-size:13px;color:var(--ink-faint)}
+.prog i{display:block;height:7px;border-radius:4px;background:var(--line);margin-bottom:5px}
+.prog .done{color:var(--green)}.prog .done i{background:var(--green)}
+.prog .on{color:var(--amber);font-weight:700}.prog .on i{background:var(--amber)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.tc{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 13px;font-size:14px;font-weight:600;color:var(--petrol);direction:ltr;unicode-bidi:isolate}
+.tc:hover{border-color:var(--teal);background:var(--teal-soft);text-decoration:none}
+.tc small{color:var(--ink-faint);font-weight:400}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--line)}.list li:last-child{border-bottom:none}
+.list a{display:flex;gap:12px;align-items:baseline;padding:10px 2px;color:var(--ink)}
+.list a:hover{text-decoration:none}.list a:hover b{text-decoration:underline}
+.list .dt{font-size:14px;color:var(--ink-faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.list b{font-size:15px;color:var(--petrol);font-weight:600;flex:1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse}
+.pt-t{width:100%;font-size:15px}
+.pt-t th{text-align:right;font-size:13px;color:var(--ink-faint);font-weight:600;padding:6px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+.pt-t td{padding:9px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt-t tbody tr:hover{background:var(--surface-2)}
+.pt-t .yy a{font-family:"Rubik",sans-serif;font-weight:700;font-size:16px}
+.mbar{display:inline-block;height:9px;background:var(--teal);border-radius:5px;vertical-align:middle;opacity:.75}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+input.in{font:inherit;font-size:16px;padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);min-height:44px}
+input.in:focus{border-color:var(--teal);outline:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:5px}
+.mx-wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.mx{font-size:13px}
+.mx thead th{position:sticky;top:0;background:var(--surface);z-index:2;font-size:12px;color:var(--ink-faint);font-weight:600;padding:8px 2px;border-bottom:2px solid var(--line);font-variant-numeric:tabular-nums}
+.mx .tn{position:sticky;right:0;background:var(--surface);z-index:1;text-align:right;padding:3px 12px 3px 10px;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);white-space:nowrap}
+.mx thead .tn{z-index:3}
+.mx .tn a{font-weight:600;font-size:14px;direction:ltr;unicode-bidi:isolate}
+.mx td.c{padding:3px;border-bottom:1px solid var(--line)}
+.cell{display:block;width:20px;height:20px;border-radius:5px;margin:0 auto}
+.cell.d,.sw.d{background:var(--surface-2);border:1px solid var(--line)}
+.cell.r,.sw.r{background:var(--teal-soft);border:1px solid var(--teal)}
+.cell.a,.sw.a{background:var(--green);border:1px solid var(--green)}
+.cell.x,.sw.x{background:var(--red-soft);border:1px solid var(--red)}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 22px;border:none;border-radius:9px;background:var(--petrol);color:var(--surface);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--line)}
+.find{display:flex;gap:10px;margin-bottom:16px}.find .in{flex:1;border:2px solid var(--teal)}
+.verdict{border:1px solid var(--teal);background:linear-gradient(135deg,var(--teal-soft),var(--surface));border-radius:12px;padding:18px 22px;margin-bottom:18px}
+.verdict h2{margin:0 0 6px;font-size:26px;color:var(--petrol)}
+.verdict p{margin:2px 0;font-size:16px}
+.vy{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vy a{border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:14px;background:var(--surface);color:var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.fl{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:99px;padding:3px 12px;color:var(--ink-soft);background:var(--surface);cursor:pointer;min-height:32px}
+.fl.on{background:var(--petrol);color:var(--surface);border-color:var(--petrol);font-weight:700}
+.res{border-bottom:1px solid var(--line);padding:12px 2px}
+.res h3{margin:0 0 3px;font-size:16px;font-weight:600}
+.res p{margin:3px 0 6px;color:var(--ink-soft);font-size:15px;overflow-wrap:anywhere}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pnote{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0;padding:12px 16px;border:1px dashed var(--line);border-radius:10px;font-size:15px;color:var(--ink-soft)}
+.tl{margin:20px 0 0;padding:0;list-style:none;position:relative}
+.tl::before{content:"";position:absolute;top:8px;bottom:8px;right:7px;width:2px;background:var(--line)}
+.tl>li{position:relative;padding:0 30px 24px 0}
+.tl>li::before{content:"";position:absolute;right:1px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--teal)}
+.tl>li.gold::before{border-color:var(--amber);background:var(--amber)}
+.tl>li.green::before{border-color:var(--green);background:var(--green)}
+.tl>li.grey::before{border-color:var(--ink-faint)}
+.tl b.t{font-size:17px;font-family:"Rubik",sans-serif;color:var(--petrol)}
+.tl .when{font-size:14px;color:var(--ink-faint);margin-inline-start:10px}
+.tl p{margin:3px 0 6px;color:var(--ink-soft);font-size:15px;max-width:70ch}
+.ev{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+.ev a{font-size:14px;border:1px dashed var(--line);border-radius:7px;padding:3px 10px;background:var(--surface)}
+.ev a:hover{border-color:var(--teal);text-decoration:none}
+.mt{margin:12px 0 2px;font-weight:700;font-size:15px}
+.docg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}
+@media(max-width:820px){.docg{grid-template-columns:minmax(0,1fr)}}
+.pdf{height:80vh;overflow:auto;position:relative;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:12px}
+.pg{position:relative;margin:0 auto 12px;max-width:900px;background:#fff;box-shadow:0 2px 10px rgb(0 0 0/.18);border-radius:3px}
+.pg canvas{display:block;width:100%;height:100%}
+.pg span{position:absolute;bottom:-1px;left:6px;font-size:12px;color:#777}
+.pg.hit{outline:3px solid var(--amber)}
+.side .card{margin-bottom:14px;padding:14px 16px}
+.side h4{margin:0 0 8px;font-size:14px;color:var(--ink-faint)}
+.side dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.side dt{color:var(--ink-faint)}.side dd{margin:0;font-weight:600}
+.side ul{margin:0;padding:0;list-style:none;font-size:15px}
+.side li{padding:5px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.side li:last-child{border-bottom:none}
+@media(max-width:600px){.tab{padding:10px 8px 8px;font-size:14px}.logo{width:100%;padding:12px 0 2px}.find{flex-direction:column}}
+@media(prefers-reduced-motion:no-preference){#main{animation:fade .18s ease-out}@keyframes fade{from{opacity:.4}}}
+</style>
+</head>
+<body>
+<nav class="bar">
+  <span class="logo">סל הבריאות</span>
+  <a class="tab" href="#status" data-r="status">תמונת מצב</a>
+  <a class="tab" href="#process" data-r="process">תהליכים</a>
+  <a class="tab" href="#matrix" data-r="matrix">מבט רוחבי</a>
+  <a class="tab" href="#find" data-r="find">מה אושר מתי</a>
+</nav>
+<main class="wrap" id="main"><div class="spin" id="boot">טוען את הארכיון…</div></main>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const heDate = iso => iso ? `${iso.slice(8,10)}.${iso.slice(5,7)}.${iso.slice(0,4)}` : "";
+const STATUS_HE = { d: "נדונה", r: "דורגה", a: "אושרה", x: "לא נכנסה" };
+const SUMMARY = new Set(["press","list","circular","other","guideline"]);
+const FINAL_STAGE = new Set(["circular","press","list","other"]);
+const CALL_STAGE = new Set(["call","procedure","form","guideline"]);
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/";
+let DOCS = [], DOC = {}, TECHS = [], TECH = {}, BYDOC = {}, OV = {}, ASSET = {}, YEARS = [];
+
+async function getJSON(p) { const r = await fetch(p); if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }
+
+function prep(meta, assets) {
+  ASSET = assets || {};
+  DOCS = meta.docs; DOCS.forEach(d => DOC[d.id] = d);
+  YEARS = [...new Set(DOCS.map(d => d.year))].sort((a, b) => a - b);
+  meta.overrides.forEach(([n, y, s]) => OV[n.toLowerCase() + "|" + y] = s);
+  TECHS = meta.techs;
+  for (const t of TECHS) {
+    TECH[t.id] = t; t.years = {};
+    for (const [did, rank, hits] of t.h) {
+      const d = DOC[did]; if (!d) continue;
+      const c = t.years[d.year] ||= { docs: [], ranks: new Set(), discussed: false, summary: false };
+      c.docs.push(d); if (rank) c.ranks.add(rank);
+      if (d.type === "decision" || d.type === "protocol") c.discussed = true;
+      if (SUMMARY.has(d.type)) c.summary = true;
+      (BYDOC[did] ||= []).push({ t, rank, hits });
+    }
+    t.ny = Object.keys(t.years).length;
+    t.nd = new Set(t.h.map(x => x[0])).size;
+  }
+}
+const bestRank = set => [...set].sort()[0] || null;
+function status(t, y) {
+  const o = OV[t.n.toLowerCase() + "|" + y];
+  if (o) return o === "none" ? null : o;
+  const c = t.years[y]; if (!c) return null;
+  return c.summary ? "a" : c.ranks.size ? "r" : c.discussed ? "d" : null;
+}
+const chip = d => `<span class="chip ${esc(d.type)}">${esc(d.type_label)}</span>`;
+const crumb = parts => `<div class="crumb">` + parts.map((p, i) =>
+  i === parts.length - 1 ? esc(p[0]) : `<a href="#${p[1]}">${esc(p[0])}</a><span>›</span>`).join("") + `</div>`;
+const yearStats = y => {
+  const ds = DOCS.filter(d => d.year === y), meet = ds.filter(d => d.meeting_date && (d.type === "decision" || d.type === "protocol"));
+  const dates = [...new Set(meet.map(d => d.meeting_date))].sort();
+  return { docs: ds.length, decisions: ds.filter(d => d.type === "decision").length, protocols: ds.filter(d => d.type === "protocol").length,
+    finals: ds.filter(d => ["press","list","circular"].includes(d.type)).length, calls: ds.filter(d => ["call","procedure"].includes(d.type)).length,
+    meetings: dates.length, first: dates[0], last: dates[dates.length - 1] };
+};
+
+/* ---------- 1. status ---------- */
+function viewStatus() {
+  const latest = YEARS[YEARS.length - 1], s = yearStats(latest);
+  const stage = s.finals ? 3 : (s.decisions || s.protocols) ? 2 : s.calls ? 1 : 0;
+  const prevY = [...YEARS].reverse().find(y => y < latest && yearStats(y).docs > 5), p = yearStats(prevY);
+  const approved = TECHS.filter(t => t.years[prevY]?.summary && status(t, prevY) === "a")
+    .sort((a, b) => b.years[prevY].docs.length - a.years[prevY].docs.length).slice(0, 16);
+  const recent = DOCS.filter(d => d.meeting_date).sort((a, b) => b.meeting_date.localeCompare(a.meeting_date)).slice(0, 6);
+  const steps = ["קול קורא", "דיוני ועדה", "החלטת הממשלה"];
+  const cls = i => i + 1 < stage || stage === 3 ? "done" : i + 1 === stage ? "on" : "";
+  return `<h1 class="pt">תמונת מצב</h1>
+  <p class="ps">איפה עומד הסל עכשיו, ומה נכנס בסל הקודם · ${DOCS.length} מסמכים, ${YEARS[0]}–${latest}</p>
+  <div class="grid"><div>
+    <a class="card" style="display:block;color:inherit;text-decoration:none;border-inline-start:4px solid var(--amber)" href="#year-${latest}">
+      <div class="hd"><h2>סל ${latest}</h2><span class="chip ${stage === 3 ? "done" : "live"}">${stage === 3 ? "הושלם" : stage === 2 ? "בדיוני ועדה" : "קול קורא פורסם"}</span></div>
+      <div class="stats"><div class="stat"><b>${s.meetings}</b><span>ישיבות עד כה</span></div>
+        <div class="stat"><b>${s.decisions}</b><span>קבצי החלטות</span></div><div class="stat"><b>${s.docs}</b><span>מסמכים</span></div></div>
+      <div class="prog">${steps.map((t, i) => `<span class="${cls(i)}"><i></i>${t}</span>`).join("")}</div>
+      <p class="muted" style="margin:12px 0 0">לסיפור השנה ←</p></a>
+    <div class="card" style="margin-top:14px"><div class="hd"><h2>ישיבות אחרונות</h2></div>
+      <ul class="list">${recent.map(d => `<li><a href="#doc-${d.id}"><span class="dt">${heDate(d.meeting_date)}</span><b>${esc(d.title)}</b>${chip(d)}</a></li>`).join("")}</ul></div>
+  </div>
+  <div class="card" style="border-inline-start:4px solid var(--green)">
+    <div class="hd"><h2>סל ${prevY}</h2><span class="chip done">הושלם</span></div>
+    <div class="stats"><div class="stat"><b>${p.meetings}</b><span>ישיבות</span></div><div class="stat"><b>${p.docs}</b><span>מסמכים</span></div></div>
+    ${approved.length ? `<p class="muted" style="margin:16px 0 8px">טכנולוגיות שמופיעות במסמכי ההחלטה הסופית:</p>
+      <div class="chips">${approved.map(t => `<a class="tc" href="#tech-${t.id}">${esc(t.n)}</a>`).join("")}</div>` : ""}
+    <p style="margin:16px 0 0"><a href="#year-${prevY}">לסיפור המלא של סל ${prevY} ←</a></p>
+  </div></div>`;
+}
+
+/* ---------- 2. processes ---------- */
+function viewProcess() {
+  const rows = [...YEARS].reverse().map(y => ({ y, ...yearStats(y) }));
+  const maxM = Math.max(1, ...rows.map(r => r.meetings));
+  const per = r => r.first ? (r.first === r.last ? heDate(r.first).slice(3) : `${heDate(r.first).slice(3)} – ${heDate(r.last).slice(3)}`) : "—";
+  return `<h1 class="pt">תהליכים</h1>
+  <p class="ps">כל שנת סל על אותו ציר: כמה ישיבות היו, מתי, ומה פורסם. לחיצה על שנה פותחת את הסיפור שלה.</p>
+  <div class="card scroll"><table class="pt-t"><thead><tr><th>שנת סל</th><th>ישיבות</th><th></th><th>תקופת הדיונים</th><th>החלטות</th><th>פרוטוקולים</th><th>מסמכי סיכום</th></tr></thead>
+  <tbody>${rows.map(r => `<tr><td class="yy"><a href="#year-${r.y}">${r.y}</a></td><td>${r.meetings || "—"}</td>
+    <td style="min-width:110px"><span class="mbar" style="width:${Math.round(r.meetings / maxM * 100)}px"></span></td>
+    <td><span class="ltr">${per(r)}</span></td><td>${r.decisions || "—"}</td><td>${r.protocols || "—"}</td><td>${r.finals || "—"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+/* ---------- 3. cross-year matrix ---------- */
+let mq = "", mlimit = 40;
+function viewMatrix() {
+  return `<h1 class="pt">מבט רוחבי</h1>
+  <p class="ps">כל טכנולוגיה לאורך כל השנים. כל משבצת היא שנת סל, והצבע מראה מה קרה בה. לחיצה פותחת את המסע של התרופה.</p>
+  <div class="tools"><input class="in" id="mq" placeholder="סינון לפי שם, למשל Keytruda" value="${esc(mq)}" style="width:min(300px,100%)">
+    <div class="legend"><span><i class="sw d"></i>נדונה</span><span><i class="sw r"></i>דורגה</span><span><i class="sw a"></i>במסמכי ההחלטה הסופית</span><span><i class="sw x"></i>סומנה כלא נכנסה</span></div></div>
+  <div id="mx"></div>
+  <p class="muted" style="margin-top:10px">"במסמכי ההחלטה הסופית" פירושו שהשם מופיע בחוזר המנכ״ל, ברשימות או בהודעות של סוף השנה. זו אינדיקציה חזקה להכללה בסל, לא ודאות.</p>`;
+}
+function drawMatrix() {
+  const q = mq.toLowerCase();
+  const list = (q ? TECHS.filter(t => t.n.toLowerCase().includes(q)) : TECHS.filter(t => t.ny >= 3))
+    .sort((a, b) => b.ny - a.ny || a.n.localeCompare(b.n));
+  const rows = list.slice(0, mlimit);
+  $("#mx").innerHTML = rows.length ? `<div class="mx-wrap"><table class="mx"><thead><tr><th class="tn"></th>${YEARS.map(y => `<th>${String(y).slice(2)}׳</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(t => `<tr><td class="tn"><a href="#tech-${t.id}">${esc(t.n)}</a></td>${YEARS.map(y => {
+      const s = status(t, y); if (!s) return `<td class="c"></td>`;
+      const rk = bestRank(t.years[y]?.ranks || new Set());
+      return `<td class="c"><a class="cell ${s}" href="#tech-${t.id}" title="${esc(t.n)} · סל ${y} · ${STATUS_HE[s]}${rk ? " " + esc(rk) : ""}" aria-label="${esc(t.n)} סל ${y} ${STATUS_HE[s]}"></a></td>`;
+    }).join("")}</tr>`).join("")}</tbody></table></div>
+    ${list.length > mlimit ? `<p style="text-align:center;margin-top:12px"><button class="btn ghost" id="more">עוד ${Math.min(40, list.length - mlimit)} מתוך ${list.length - mlimit} נוספות</button></p>` : ""}`
+    : `<p class="muted">לא נמצאה טכנולוגיה בשם הזה.</p>`;
+  $("#more")?.addEventListener("click", () => { mlimit += 40; drawMatrix(); });
+}
+
+/* ---------- 4. find ---------- */
+let fq = "", ffilter = null, fres = null, protDone = new Set(), protBusy = false;
+const TEXT = {};
+async function loadText(file) {
+  if (!(file in TEXT)) { try { TEXT[file] = await getJSON("data/" + file); } catch { TEXT[file] = {}; } }
+  return TEXT[file];
+}
+function searchData(data, res, terms) {
+  const res0 = terms.map(t => new RegExp(escRe(t), "i"));
+  for (const [id, pages] of Object.entries(data)) {
+    let firstPage = -1, count = 0, ok = res0.map(() => false);
+    pages.forEach((pg, i) => res0.forEach((re, k) => { if (re.test(pg)) { ok[k] = true; count++; if (k === 0 && firstPage < 0) firstPage = i; } }));
+    if (!ok.every(Boolean)) continue;
+    const pg = pages[firstPage], m = pg.search(res0[0]);
+    const raw = (m > 90 ? "…" : "") + pg.slice(Math.max(0, m - 90), m + 110) + "…";
+    const split = new RegExp("(" + terms.map(escRe).join("|") + ")", "gi");
+    const snip = raw.split(split).map((part, i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
+    res.push({ id: +id, page: firstPage + 1, count, snip });
+  }
+}
+function answerCard(q) {
+  const l = q.toLowerCase();
+  const cand = TECHS.filter(t => t.n.toLowerCase() === l).concat(TECHS.filter(t => t.n.toLowerCase() !== l && t.n.toLowerCase().includes(l)).sort((a, b) => b.nd - a.nd));
+  const t = cand[0]; if (!t || l.length < 3) return "";
+  const ys = Object.keys(t.years).map(Number).sort((a, b) => a - b);
+  const ap = ys.filter(y => status(t, y) === "a"), rk = ys.filter(y => status(t, y) === "r");
+  return `<div class="verdict"><h2 class="ltr">${esc(t.n)}</h2>
+    <p>נדונה לראשונה בסל <b>${ys[0]}</b>.</p>
+    ${ap.length ? `<p>מופיעה במסמכי ההחלטה הסופית של <b style="color:var(--green)">${ap.join(", ")}</b>, אינדיקציה להכללה בסל.</p>` : `<p>לא נמצאה במסמכי ההחלטה הסופית של אף שנה.</p>`}
+    ${rk.length ? `<p>דורגה בלי הופעה בהחלטה הסופית ב-${rk.map(y => `${y}${bestRank(t.years[y].ranks) ? ` (${esc(bestRank(t.years[y].ranks))})` : ""}`).join(", ")}.</p>` : ""}
+    <div class="vy">${ys.map(y => `<a href="#tech-${t.id}"><b>${y}</b> · ${STATUS_HE[status(t, y)] || "הוזכרה"}</a>`).join("")}</div>
+    <p style="margin-top:12px;font-size:15px"><a href="#tech-${t.id}">למסע המלא עם המסמכים ←</a></p></div>`;
+}
+function viewFind() {
+  return `<h1 class="pt">מה אושר מתי</h1>
+  <p class="ps">שם של תרופה, טכנולוגיה או מילה חופשית. התשובה מופיעה למעלה, והמסמכים שמאחוריה למטה.</p>
+  <form class="find" id="ff"><input class="in" id="fq" placeholder="למשל: Keytruda, דיכאון, השתלה" value="${esc(fq)}" autocomplete="off"><button class="btn">חיפוש</button></form>
+  <div id="fr"></div>`;
+}
+async function runFind() {
+  const terms = fq.split(/\s+/).filter(t => t.length > 1);
+  if (!terms.length) return;
+  $("#fr").innerHTML = `<div class="spin">מחפש בהחלטות, בהודעות ובחוזרים…</div>`;
+  fres = { terms, items: [] }; protDone = new Set(); ffilter = null;
+  const files = YEARS.map(y => "text-" + y + ".json");
+  const datas = await Promise.all(files.map(loadText));
+  datas.forEach(d => searchData(d, fres.items, terms));
+  drawFind();
+}
+async function searchProtocols() {
+  if (protBusy || !fres) return; protBusy = true;
+  const years = YEARS.filter(y => DOCS.some(d => d.year === y && d.type === "protocol")).reverse();
+  for (const y of years) {
+    if (protDone.has(y)) continue;
+    const note = $("#pn"); if (note) note.textContent = `סורק את פרוטוקולי סל ${y}… (${protDone.size + 1} מתוך ${years.length})`;
+    searchData(await loadText("prot-" + y + ".json"), fres.items, fres.terms);
+    protDone.add(y); drawFind();
+    if (!location.hash.startsWith("#find")) break;
+  }
+  protBusy = false; drawFind();
+}
+function drawFind() {
+  const box = $("#fr"); if (!box || !fres) return;
+  const items = fres.items.slice().sort((a, b) => b.count - a.count || DOC[b.id].year - DOC[a.id].year);
+  const counts = {}; items.forEach(r => { const t = DOC[r.id].type; counts[t] = (counts[t] || 0) + 1; });
+  const shown = ffilter ? items.filter(r => DOC[r.id].type === ffilter) : items;
+  const protYears = YEARS.filter(y => DOCS.some(d => d.year === y && d.type === "protocol")).length;
+  const pnote = protDone.size === protYears ? `<div class="pnote">חיפשנו גם בכל ${protYears} שנות הפרוטוקולים.</div>`
+    : `<div class="pnote"><span id="pn">${protBusy ? "סורק פרוטוקולים…" : `החיפוש כלל החלטות, חוזרים ורשימות. תמלולי הדיונים (פרוטוקולים) כבדים יותר ונטענים לפי בקשה.`}</span>
+      ${protBusy ? "" : `<button class="btn ghost" id="pb">לחפש גם בפרוטוקולים</button>`}</div>`;
+  box.innerHTML = answerCard(fq) + pnote + (items.length ? `<div class="filters">
+      <button class="fl ${!ffilter ? "on" : ""}" data-f="">הכול (${items.length})</button>
+      ${Object.entries(counts).map(([t, n]) => `<button class="fl ${ffilter === t ? "on" : ""}" data-f="${esc(t)}">${esc(DOCS.find(d => d.type === t).type_label)} (${n})</button>`).join("")}</div>
+    ${shown.slice(0, 80).map(r => { const d = DOC[r.id]; return `<div class="res"><h3><a href="#doc-${d.id}-p${r.page}">${esc(d.title)}</a></h3>
+      <p>${r.snip}</p><div class="meta">${chip(d)}<span class="muted">סל ${d.year} · עמוד ${r.page} · ${r.count} אזכורים</span></div></div>`; }).join("")}
+    ${shown.length > 80 ? `<p class="muted">מוצגות 80 התוצאות הראשונות מתוך ${shown.length}. אפשר לצמצם עם עוד מילה.</p>` : ""}`
+    : `<p class="muted">לא נמצאו מסמכים עבור „${esc(fq)}”.</p>`);
+  $("#pb")?.addEventListener("click", searchProtocols);
+  box.querySelectorAll(".fl").forEach(b => b.addEventListener("click", () => { ffilter = b.dataset.f || null; drawFind(); }));
+}
+
+/* ---------- year story ---------- */
+function viewYear(y) {
+  const ds = DOCS.filter(d => d.year === y);
+  if (!ds.length) return `<p class="muted">אין מסמכים לסל ${y}.</p>`;
+  const ev = d => `<a href="#doc-${d.id}">📄 ${esc(d.type_label)}${d.lang !== "he" ? ` (${d.lang === "ar" ? "ערבית" : "רוסית"})` : ""}</a>`;
+  const call = ds.filter(d => CALL_STAGE.has(d.type)), fin = ds.filter(d => FINAL_STAGE.has(d.type));
+  const meet = {}; ds.filter(d => d.type === "decision" || d.type === "protocol").forEach(d => (meet[d.meeting_date || "ללא תאריך"] ||= []).push(d));
+  const mk = Object.keys(meet).sort();
+  const top = TECHS.map(t => ({ t, h: (t.years[y]?.docs || []).filter(d => d.type === "decision").length }))
+    .filter(x => x.h).sort((a, b) => b.h - a.h).slice(0, 18);
+  return crumb([["תהליכים", "process"], [`סל ${y}`]]) + `<h1 class="pt">הסיפור של סל ${y}</h1>
+  <ul class="tl">
+    ${call.length ? `<li><b class="t">פתיחת השנה</b><p>הקול הקורא, נוהלי ההגשה וטופסי הציבור.</p><div class="ev">${call.map(ev).join("")}</div></li>` : ""}
+    ${mk.length ? `<li><b class="t">דיוני הוועדה</b><span class="when">${mk.length} ישיבות מתועדות</span>
+      ${mk.map(k => `<p class="mt">${k === "ללא תאריך" ? k : "ישיבת " + heDate(k)}</p><div class="ev">${meet[k].map(ev).join("")}</div>`).join("")}</li>` : ""}
+    ${fin.length ? `<li class="gold"><b class="t">סיכום והחלטה</b><p>${fin.some(d => d.type === "circular") ? "ההחלטה הסופית: חוזר המנכ״ל על הרחבת הסל, הרשימות וההנחיות ליישום." : "ההודעות והרשימות המסכמות של שנת הסל."}</p><div class="ev">${fin.map(ev).join("")}</div></li>` : ""}
+  </ul>
+  ${top.length ? `<div class="card"><div class="hd"><h2 style="font-size:16px;color:var(--ink-soft)">הטכנולוגיות שנדונו הכי הרבה השנה</h2></div>
+    <div class="chips">${top.map(({ t }) => { const r = bestRank(t.years[y].ranks); return `<a class="tc" href="#tech-${t.id}">${esc(t.n)}${r ? ` <small>${esc(r)}</small>` : ""}</a>`; }).join("")}</div></div>` : ""}`;
+}
+
+/* ---------- tech journey ---------- */
+function viewTech(id) {
+  const t = TECH[id]; if (!t) return `<p class="muted">הטכנולוגיה לא נמצאה.</p>`;
+  const ys = Object.keys(t.years).map(Number).sort((a, b) => b - a);
+  const cls = { a: "green", r: "gold", x: "grey" };
+  return crumb([["מבט רוחבי", "matrix"], [t.n]]) + `<h1 class="pt ltr" style="text-align:right">${esc(t.n)}</h1>
+  <p class="ps">הוזכרה ב-${ys.length} שנות סל, ב-${t.nd} מסמכים</p>
+  <ul class="tl">${ys.map(y => { const s = status(t, y), c = t.years[y]; return `<li class="${cls[s] || ""}">
+    <b class="t">סל ${y}</b> ${s ? `<span class="chip ${s}">${STATUS_HE[s]}</span>` : ""} ${[...c.ranks].sort().map(r => `<span class="rank">${esc(r)}</span>`).join(" ")}
+    <div class="ev">${c.docs.map(d => `<a href="#doc-${d.id}">📄 ${esc(d.type_label)}${d.meeting_date ? " · " + heDate(d.meeting_date) : ""}</a>`).join("")}</div></li>`; }).join("")}</ul>
+  <p class="muted">הסטטוסים והדירוגים חולצו אוטומטית מהמסמכים. "אושרה" פירושו שהשם מופיע במסמכי ההחלטה הסופית של אותה שנה. כדאי לאמת מול המקור.</p>`;
+}
+
+/* ---------- document ---------- */
+let pdfjsP = null, pdfToken = 0;
+function loadPdfjs() {
+  return pdfjsP ||= new Promise((ok, fail) => {
+    const s = document.createElement("script"); s.src = PDFJS + "pdf.min.js";
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js"; ok(window.pdfjsLib); };
+    s.onerror = () => { pdfjsP = null; fail(new Error("pdf.js")); };
+    document.head.appendChild(s);
+  });
+}
+function viewDoc(id) {
+  const d = DOC[id]; if (!d) return `<p class="muted">המסמך לא נמצא.</p>`;
+  const techs = (BYDOC[id] || []).filter(x => x.t.nd >= 2).sort((a, b) => b.hits - a.hits).slice(0, 14);
+  const rel = DOCS.filter(x => x.id !== id && x.year === d.year && d.meeting_date && x.meeting_date === d.meeting_date);
+  const url = ASSET[d.sha];
+  return crumb([["תמונת מצב", "status"], [`סל ${d.year}`, `year-${d.year}`], [d.type_label]]) +
+  `<h1 class="pt" style="font-size:clamp(20px,3vw,24px)">${esc(d.title)}</h1>
+  <div class="docg" style="margin-top:14px"><div class="pdf" id="pdf"><div class="spin">${url ? "טוען את המסמך…" : "קובץ המקור של המסמך הזה עוד לא הועלה."}</div></div>
+  <div class="side"><div class="card"><h4>פרטי המסמך</h4><dl>
+    <dt>סוג</dt><dd>${esc(d.type_label)}</dd><dt>שנת סל</dt><dd>${d.year}</dd>
+    ${d.meeting_date ? `<dt>ישיבה</dt><dd>${heDate(d.meeting_date)}</dd>` : ""}${d.pages ? `<dt>עמודים</dt><dd>${d.pages}</dd>` : ""}
+    ${url ? `<dt>מקור</dt><dd><a href="${esc(url)}" target="_blank" rel="noopener">פתיחה בחלון נפרד</a></dd>` : ""}</dl></div>
+    ${techs.length ? `<div class="card"><h4>טכנולוגיות במסמך</h4><ul>${techs.map(x => `<li><a class="ltr" href="#tech-${x.t.id}">${esc(x.t.n)}</a>${x.rank ? `<span class="rank">${esc(x.rank)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${rel.length ? `<div class="card"><h4>מאותה ישיבה</h4><ul>${rel.map(x => `<li><a href="#doc-${x.id}">${esc(x.type_label)}</a></li>`).join("")}</ul></div>` : ""}
+  </div></div>`;
+}
+async function drawPdf(id, page) {
+  const d = DOC[id], url = ASSET[d?.sha], box = $("#pdf"); if (!url || !box) return;
+  const my = ++pdfToken;
+  try {
+    const lib = await loadPdfjs();
+    const buf = await (await fetch(url)).arrayBuffer();
+    const pdf = await lib.getDocument({ data: buf }).promise;
+    if (my !== pdfToken) return;
+    const v1 = (await pdf.getPage(1)).getViewport({ scale: 1 });
+    box.innerHTML = Array.from({ length: pdf.numPages }, (_, i) =>
+      `<div class="pg${i + 1 === page ? " hit" : ""}" data-n="${i + 1}" style="aspect-ratio:${v1.width}/${v1.height}"><span>${i + 1}</span></div>`).join("");
+    const draw = async el => {
+      if (el.dataset.done) return; el.dataset.done = 1;
+      const pg = await pdf.getPage(+el.dataset.n), base = pg.getViewport({ scale: 1 });
+      const vp = pg.getViewport({ scale: el.clientWidth / base.width * (window.devicePixelRatio || 1) });
+      const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+      el.style.aspectRatio = `${base.width}/${base.height}`; el.prepend(c);
+      await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && draw(e.target)), { root: box, rootMargin: "800px 0px" });
+    box.querySelectorAll(".pg").forEach(el => io.observe(el));
+    if (page > 1) { const el = box.querySelector(`.pg[data-n="${page}"]`); if (el) box.scrollTop = el.offsetTop - 12; }
+  } catch (e) {
+    if (my === pdfToken) box.innerHTML = `<p class="muted" style="padding:20px">לא הצלחנו להציג את המסמך כאן. <a href="${esc(url)}" target="_blank" rel="noopener">פתיחה בחלון נפרד</a></p>`;
+  }
+}
+
+/* ---------- router ---------- */
+function route() {
+  const h = location.hash.slice(1) || "status";
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on",
+    h === t.dataset.r || (t.dataset.r === "process" && h.startsWith("year-")) || (t.dataset.r === "matrix" && h.startsWith("tech-"))));
+  const main = $("#main"); let m;
+  if ((m = h.match(/^year-(\d+)$/))) main.innerHTML = viewYear(+m[1]);
+  else if ((m = h.match(/^tech-(\d+)$/))) main.innerHTML = viewTech(+m[1]);
+  else if ((m = h.match(/^doc-(\d+)(?:-p(\d+))?$/))) { main.innerHTML = viewDoc(+m[1]); drawPdf(+m[1], +(m[2] || 1)); }
+  else if (h === "process") main.innerHTML = viewProcess();
+  else if (h === "matrix") { main.innerHTML = viewMatrix(); drawMatrix();
+    let deb; $("#mq").addEventListener("input", e => { clearTimeout(deb); deb = setTimeout(() => { mq = e.target.value.trim(); mlimit = 40; drawMatrix(); }, 250); }); }
+  else if (h === "find") { main.innerHTML = viewFind(); drawFind();
+    $("#ff").addEventListener("submit", e => { e.preventDefault(); fq = $("#fq").value.trim(); runFind(); });
+    if (!fres) $("#fq").focus(); }
+  else main.innerHTML = viewStatus();
+  window.scrollTo(0, 0);
+}
+
+Promise.all([getJSON("data/meta.json"), getJSON("data/assets.json").catch(() => ({}))])
+  .then(([meta, assets]) => { prep(meta, assets); route(); window.addEventListener("hashchange", route); })
+  .catch(() => { $("#main").innerHTML = `<p class="muted">לא הצלחנו לטעון את נתוני הארכיון. נסו לרענן את הדף.</p>`; });
+}
+</script>
+</body>
+</html>
