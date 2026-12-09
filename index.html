@@ -213,6 +213,28 @@ input.in:focus{border-color:var(--teal);outline:none}
 .mt{margin:12px 0 2px;font-weight:700;font-size:15px}
 @media(min-width:760px){.tl{margin-top:20px}.tl>li{padding:0 30px 24px 0}.ev{margin-top:5px}.ev a{padding:3px 10px}}
 
+/* supplementary insurance (shaban) */
+.sb{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px}
+.sb h3{margin:0 0 2px;font-size:17px;color:var(--petrol)}
+.sb .sbs{margin:0 0 8px;font-size:14px;color:var(--ink-soft)}
+.sbr{padding:10px 0;border-top:1px solid var(--line)}
+.sbr>b{display:block;font:700 15px "Rubik",sans-serif;margin-bottom:6px}
+.sbt{display:flex;flex-wrap:wrap;gap:6px}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;border-radius:8px;padding:4px 10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-soft)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink-faint);flex:none}
+.st.ok{background:var(--green-soft);border-color:transparent;color:var(--green)}.st.ok::before{background:var(--green)}
+.st.maybe{background:var(--amber-soft);border-color:transparent;color:var(--amber)}.st.maybe::before{background:var(--amber)}
+.st.unk{background:none;border-style:dashed}.st.unk::before{background:none;border:1px solid var(--ink-faint)}
+.st b{font-weight:700}
+.sbn{margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)}
+.sbn a{font-weight:600}
+.sbf{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-faint)}
+@media(min-width:760px){
+  .sb{padding:16px 20px}
+  .sbr{display:grid;grid-template-columns:90px minmax(0,1fr);gap:4px 14px;align-items:baseline}
+  .sbr>b{margin:0}.sbn{grid-column:2}
+}
+
 /* document */
 .dbar{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px}
 .docg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
@@ -406,7 +428,8 @@ function answerCard(q) {
     ${ap.length ? `<p>מופיעה במסמכי ההחלטה הסופית של <b style="color:var(--green)">${ap.join(", ")}</b>, אינדיקציה להכללה בסל.</p>` : `<p>לא נמצאה במסמכי ההחלטה הסופית של אף שנה.</p>`}
     ${rk.length ? `<p>דורגה בלי הופעה בהחלטה הסופית ב-${rk.map(y => `${y}${bestRank(t.years[y].ranks) ? ` (${esc(bestRank(t.years[y].ranks))})` : ""}`).join(", ")}.</p>` : ""}
     <div class="vy">${ys.map(y => `<a href="#tech-${t.id}"><b>${y}</b> · ${STATUS_HE[status(t, y)] || "הוזכרה"}</a>`).join("")}</div>
-    <p style="margin-top:12px;font-size:15px"><a href="#tech-${t.id}">למסע המלא עם המסמכים ←</a></p></div>`;
+    <p style="margin-top:12px;font-size:15px"><a href="#tech-${t.id}">למסע המלא עם המסמכים ←</a></p></div>
+    <div id="sb" data-t="${t.id}"></div>`;
 }
 function viewFind() {
   return `<h1 class="pt">מה אושר מתי</h1>
@@ -453,7 +476,55 @@ function drawFind() {
     ${shown.length > 80 ? `<p class="muted">מוצגות 80 התוצאות הראשונות מתוך ${shown.length}. אפשר לצמצם עם עוד מילה.</p>` : ""}`
     : `<p class="muted">לא נמצאו מסמכים עבור „${esc(fq)}”.</p>`);
   $("#pb")?.addEventListener("click", searchProtocols);
+  fillShaban();
   box.querySelectorAll(".fl").forEach(b => b.addEventListener("click", () => { ffilter = b.dataset.f || null; drawFind(); }));
+}
+
+/* ---------- supplementary insurance (שב"ן) by HMO and tier ---------- */
+let SHABAN = null, shabanP = null;
+const loadShaban = () => shabanP ||= getJSON("data/shaban.json").then(d => SHABAN = d).catch(() => SHABAN = { hmos: [], drugs: {} });
+const pctTxt = v => v.length > 1 ? `${v[0]}%–${v[v.length - 1]}%` : `${v[0]}%`;
+function shabanRows(tid) {
+  const D = SHABAN.drugs[tid] || {};
+  return SHABAN.hmos.map(h => {
+    const es = D[h.id] || [];
+    let chips = [], notes = [];
+    if (h.id === "maccabi") {
+      const e = es[0];
+      if (!e) { chips = h.tiers.map(t => `<span class="st unk">${esc(t)}: לא נמצאה במדריך</span>`); }
+      else {
+        const inBasket = !!e.plans["סל בסיסי"];
+        chips = h.tiers.map(t => e.plans[t] ? `<span class="st ok">${esc(t)}: <b>${pctTxt(e.plans[t])}</b> השתתפות</span>` : `<span class="st">${esc(t)}: ${inBasket ? "אין כיסוי נוסף" : "לא מכוסה"}</span>`);
+        if (e.plans["סל בסיסי"]) notes.push(`בסל הבסיסי של מכבי בהתוויות מסוימות (השתתפות ${pctTxt(e.plans["סל בסיסי"])}).`);
+        notes.push(`${e.approval ? "דורש אישור. " : ""}לפי <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.labels[0])}</a>`);
+      }
+    } else {
+      chips = h.tiers.map(t => {
+        const hit = es.filter(e => e.tiers.includes(t));
+        if (hit.length) return `<span class="st ok">${esc(t)}: <b>${hit.some(e => e.kind === "covered") ? "ברשימה המכוסה" : "בהנחה"}</b></span>`;
+        if (h.rule_tiers.includes(t)) return `<span class="st maybe">${esc(t)}: באישור, בתנאים</span>`;
+        if (h.id === "leumit" && t === "לאומית כסף") return `<span class="st unk">${esc(t)}: לבדוק באתר</span>`;
+        return `<span class="st">${esc(t)}: לא ברשימות</span>`;
+      });
+      [...new Set(es.map(e => e.text))].forEach(x => notes.push(esc(x) + "."));
+      if (h.rule && h.rule_tiers.some(t => !es.some(e => e.tiers.includes(t)))) notes.push(esc(h.rule));
+      if (h.id === "leumit") notes.push(`רשימת ההנחות הכללית: <a href="${esc(h.src[1].u)}" target="_blank" rel="noopener">חיפוש באתר לאומית</a>`);
+    }
+    const src = h.src.filter(s => !/חיפוש/.test(s.t)).map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(" · ");
+    return `<div class="sbr"><b>${esc(h.name)}</b><div class="sbt">${chips.join("")}</div>
+      <p class="sbn">${notes.join(" ")} <span class="muted">מקור: ${src}</span></p></div>`;
+  }).join("");
+}
+function fillShaban() {
+  const box = $("#sb"); if (!box) return;
+  loadShaban().then(() => {
+    const b = $("#sb"); if (!b || !SHABAN.hmos.length) { if (b) b.remove(); return; }
+    b.className = "sb";
+    b.innerHTML = `<h3>זמינות בשב״ן לפי קופה ורובד</h3>
+      <p class="sbs">כיסוי בביטוח המשלים של הקופות, מתוך התקנונים הרשמיים ומדריך התרופות של מכבי.</p>
+      ${shabanRows(b.dataset.t)}
+      <p class="sbf">${esc(SHABAN.law)} הזכאות תלויה בהתוויה ובאישור הקופה, והרשימות מתעדכנות. נבדק ב־${heDate(SHABAN.checked)}. כדאי לאמת מול הקופה.</p>`;
+  });
 }
 
 /* ---------- year story ---------- */
@@ -484,6 +555,7 @@ function viewTech(id) {
   const cls = { a: "green", r: "gold", x: "grey" };
   return crumb([["מבט רוחבי", "matrix"], [t.n]]) + `<h1 class="pt ltr" style="text-align:right">${esc(t.n)}</h1>
   <p class="ps">הוזכרה ב-${ys.length} שנות סל, ב-${t.nd} מסמכים</p>
+  <div id="sb" data-t="${t.id}"></div>
   <ul class="tl">${ys.map(y => { const s = status(t, y), c = t.years[y]; return `<li class="${cls[s] || ""}">
     <b class="t">סל ${y}</b> ${s ? `<span class="chip ${s}">${STATUS_HE[s]}</span>` : ""} ${[...c.ranks].sort().map(r => `<span class="rank">${esc(r)}</span>`).join(" ")}
     <div class="ev">${c.docs.map(d => `<a href="#doc-${d.id}">📄 ${esc(d.type_label)}${d.meeting_date ? " · " + heDate(d.meeting_date) : ""}</a>`).join("")}</div></li>`; }).join("")}</ul>
@@ -551,7 +623,7 @@ function route() {
     h === t.dataset.r || (t.dataset.r === "process" && h.startsWith("year-")) || (t.dataset.r === "matrix" && h.startsWith("tech-"))));
   const main = $("#main"); let m;
   if ((m = h.match(/^year-(\d+)$/))) main.innerHTML = viewYear(+m[1]);
-  else if ((m = h.match(/^tech-(\d+)$/))) main.innerHTML = viewTech(+m[1]);
+  else if ((m = h.match(/^tech-(\d+)$/))) { main.innerHTML = viewTech(+m[1]); fillShaban(); }
   else if ((m = h.match(/^doc-(\d+)(?:-p(\d+))?$/))) { main.innerHTML = viewDoc(+m[1]); drawPdf(+m[1], +(m[2] || 1)); }
   else if (h === "process") main.innerHTML = viewProcess();
   else if (h === "matrix") { main.innerHTML = viewMatrix(); drawMatrix();
